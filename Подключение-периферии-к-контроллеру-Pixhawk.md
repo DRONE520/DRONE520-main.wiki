@@ -59,3 +59,26 @@ PX4 можно использовать со следующими компоне
 | ---------------------- | ----------------------- |
 | [GPS_YAW_OFFSET](https://docs.px4.io/master/en/advanced_config/parameter_reference.html#GPS_YAW_OFFSET) | Угол, образуемый базовой линией (линия между двумя GPS-антеннами) относительно оси x автомобиля (ось спереди/сзади, как показано [здесь](https://docs.px4.io/master/en/config/flight_controller_orientation.html#calculating-orientation)). |
 | [EKF2_AID_MASK](https://docs.px4.io/master/en/advanced_config/parameter_reference.html#EKF2_AID_MASK) |Установите позицию бита 7 "GPS yaw fusion" в 1(т.е. добавьте 128 к значению параметра). |
+
+**2. Телеметрические радиостанции/модемы.**
+
+Радиостанции телеметрии могут (опционально) использоваться для обеспечения беспроводного соединения MAVLink между наземной станцией управления, такой как QGroundControl, и транспортным средством, работающим под управлением PX4. Это позволяет настраивать параметры во время полета аппарата, проверять телеметрию в режиме реального времени, менять миссию на лету и т.д.
+
+PX4 поддерживает несколько типов телеметрических радиостанций:
+1. [Прошивка на основе SiK Radio](https://docs.px4.io/master/en/telemetry/sik_radio.html) (в общем случае должно работать любое радио с интерфейсом UART).
+   * [Радиотелеметрия RFD900](https://docs.px4.io/master/en/telemetry/rfd900_telemetry.html).
+   * [Телеметрическое радио HolyBro SiK](https://docs.px4.io/master/en/telemetry/holybro_sik_radio.html)
+2. [Телеметрия Wi-Fi](https://docs.px4.io/master/en/telemetry/telemetry_wifi.html).
+3. [Последовательная телеметрическая радиосвязь Microhard](https://docs.px4.io/master/en/telemetry/microhard_serial.html).
+   * [Последовательная телеметрическая радиостанция ARK Electron Microhard](https://docs.px4.io/master/en/telemetry/ark_microhard_serial.html).
+   * [Телеметрическая радиостанция Holybro Microhard P900](https://docs.px4.io/master/en/telemetry/holybro_microhard_p900_radio.html).
+4. Последовательная телеметрическая радиосвязь XBee.
+   * [Радиотелеметрия HolyBro XBP9X](https://docs.px4.io/master/en/telemetry/holybro_xbp9x_radio.html).
+5. Серийная телеметрическая радиостанция CUAV.
+   * [Радиотелеметрия CUAV P8](https://docs.px4.io/master/en/telemetry/cuav_p8_radio.html).
+
+Протокол PX4 совместим с [SiK Radio](https://docs.px4.io/master/en/telemetry/sik_radio.html) и, как правило, работает сразу после распаковки (хотя вам может потребоваться изменить/использовать соответствующий разъем).
+
+Телеметрия Wi-Fi обычно имеет меньший радиус действия, более высокую скорость передачи данных и упрощает поддержку FPV/видеопотоков. Одним из преимуществ WiFi-радиостанций является то, что вам нужно приобрести только один радиомодуль для вашего автомобиля (при условии, что наземная станция уже имеет WiFi).
+
+> PX4 не поддерживает подключение USB-модуля LTE к полетному контроллеру (и отправку трафика MAVLink через Интернет). Однако вы можете подключить модуль LTE к компьютеру-компаньону и использовать его для маршрутизации трафика MAVLink с полетного контроллера. Дополнительные сведения см. в разделе: [Компьютерные периферийные устройства-компаньоны > Телефония для передачи данных](https://docs.px4.io/master/en/peripherals/companion_computer_peripherals.html#data_telephony).
