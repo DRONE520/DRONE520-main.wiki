@@ -141,11 +141,11 @@ PX4 поддерживает несколько типов телеметрич�
 *  [EKF2_RNG_NOISE](https://docs.px4.io/master/en/advanced_config/parameter_reference.html#EKF2_RNG_NOISE) - шум измерения для слияния дальномера.
 
 **Тестирование.**
+
 Самый простой способ проверить дальномер — изменить диапазон и сравнить его со значениями, обнаруженными PX4. В разделах ниже показаны некоторые подходы к получению измеренного диапазона.
 
-[Моделирование.](https://docs.px4.io/master/en/sensor/rangefinders.html#simulation)
-
 **QGroundControl MAVLink Inspector**
+
 QGroundControl MAVLink Inspector позволяет просматривать сообщения, отправленные с автомобиля, включая `DISTANCE_SENSOR` информацию с дальномера. Основное различие между инструментами заключается в том, что инструмент «Анализ» может отображать значения в виде графика.
 
 > Примечание
@@ -169,6 +169,9 @@ QGroundControl MAVLink Inspector позволяет просматривать �
 > Примечание
 
 Консоль QGroundControl MAVLink работает при подключении к Pixhawk или другим целям NuttX, но не к симулятору. В Симуляторе вы можете запускать команды прямо в терминале.
+
+
+[Моделирование.](https://docs.px4.io/master/en/sensor/rangefinders.html#simulation)
 
 **[4. Тахометры (счетчики оборотов).](https://docs.px4.io/master/en/sensor/tachometers)**
 
