@@ -118,6 +118,8 @@ PX4 поддерживает несколько типов телеметрич�
 
 ![распиновка дальномера](https://sun9-43.userapi.com/impf/_TX_q4pvELQFlnQDuBsQ36BymCaY9062-Q4s7A/BGtv1WKYu2U.jpg?size=1052x399&quality=96&sign=b46399f5811471535d3c56b5114a6f09&type=album)
 
+[Контакты I2C A](https://www.mathworks.com/help/supportpkg/px4/ref/bus-mapping.html)
+
 **Конфигурация/настройка**
 
 Дальномеры обычно подключаются либо к последовательному (PWM), либо к порту I2C (в зависимости от драйвера устройства) и включаются на порте путем установки определенного параметра.
