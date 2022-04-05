@@ -284,6 +284,7 @@ QGroundControl MAVLink Inspector позволяет просматривать �
 
 Двигатели/сервоприводы подключаются к портам I/O PWM OUT ( MAIN ) и FMU PWM OUT ( AUX ) в порядке, указанном для вашего автомобиля в [Справочнике по планеру](https://docs.px4.io/v1.9.0/en/airframes/airframe_reference.html).
 
-
+Реле 
+https://wiki.iarduino.ru/page/rele-2ch-i2c/
 
 
