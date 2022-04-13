@@ -145,6 +145,8 @@ PX4 поддерживает несколько типов телеметрич�
 
 **Тестирование.**
 
+Для тестирования дальномера необходимо включить модуль [distance_sensor](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/mb12xx) в состав прошивки ([mb12xx](https://dev.px4.io/master/en/middleware/modules_driver_distance_sensor.html)).
+
 Самый простой способ проверить дальномер — изменить диапазон и сравнить его со значениями, обнаруженными PX4. В разделах ниже показаны некоторые подходы к получению измеренного диапазона.
 
 **QGroundControl MAVLink Inspector**
