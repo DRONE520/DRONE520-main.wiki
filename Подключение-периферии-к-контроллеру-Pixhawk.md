@@ -354,4 +354,4 @@ I²C использует две двунаправленные линии, по
 
 В первой строке скетча необходимо записать в переменную newAddress адрес, который будет присвоен модулю.  После этого подключите модуль к контроллеру и загрузите скетч. Адрес может быть от 0х07 до 0х7F.
 
-![https://sun9-25.userapi.com/impf/2n4fyzh9Dc3JV2V9S6-YzQkqrFuyrD9Wi6Q2EA/5-kKHFJEgTg.jpg?size=523x493&quality=96&sign=2608350ecde09d374edaa4de5c6bd58a&type=album](смена адресов) 
+![смена адресов](https://sun9-25.userapi.com/impf/2n4fyzh9Dc3JV2V9S6-YzQkqrFuyrD9Wi6Q2EA/5-kKHFJEgTg.jpg?size=523x493&quality=96&sign=2608350ecde09d374edaa4de5c6bd58a&type=album)
