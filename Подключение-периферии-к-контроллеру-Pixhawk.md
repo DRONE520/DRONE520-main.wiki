@@ -143,6 +143,21 @@ PX4 поддерживает несколько типов телеметрич�
 
 *  [EKF2_RNG_NOISE](https://docs.px4.io/master/en/advanced_config/parameter_reference.html#EKF2_RNG_NOISE) - шум измерения для слияния дальномера.
 
+| Name  | Description | Min > Max (Incr.) | Default | Units |
+| ---------------------- | ----------------------- | ---------------------- | ----------------------- |----------------------- |
+|EKF2_RNG_AID (INT32)|Вспомогательный датчик дальности (Если этот параметр включен, то оценщик будет использовать измерения дальномера для оценки своей высоты, даже если датчик дальности не является основным источником высоты.)| | 1 | |
+|EKF2_RNG_A_HMAX (FLOAT)|Максимальная абсолютная высота (высота над уровнем земли), разрешенная для режима дальномера. (If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate it's height. This only applies when range aid mode is activated (EKF2_RNG_AID = enabled).)|1.0 > 10.0|5.0|m|
+|EKF2_RNG_A_VMAX (FLOAT)|Максимальная горизонтальная скорость, разрешенная для режима помощи при дальности. |0.1 > 2|1.0|m/s|
+|EKF2_RNG_DELAY (FLOAT)| Задержка измерения дальномера относительно измерений IMU **Reboot required**: true|0 > 300|5|ms|
+|EKF2_RNG_NOISE (FLOAT)|Measurement noise for range finder fusion|0.01 > ?|0.1|m|
+|EKF2_RNG_PITCH (FLOAT)|Range sensor pitch offset|-0.75 > 0.75|0.0|rad|
+|EKF2_RNG_POS_X (FLOAT)|Положение X начала координат дальномера в раме кузова (передняя ось с началом относительно центра тяжести автомобиля)||0.0|m|
+|EKF2_RNG_POS_Y (FLOAT)|Y положение начала координат дальномера в раме кузова (правая ось относительно центра тяжести автомобиля)||0.0|m|
+|EKF2_RNG_POS_Z (FLOAT)|Z положение начала координат дальномера в раме кузова (ось вниз с началом относительно центра тяжести автомобиля)||0.0|m|
+|EKF2_RNG_QLTY_T (FLOAT)|Минимальная продолжительность, в течение которой сообщаемое качество сигнала дальномера должно быть ненулевым, чтобы его можно было признать достоверным.|0.1 > 5|1.0|s|
+|EKF2_RNG_SFE (FLOAT)|Range finder range dependant noise scaler. Комментарий: Определяет увеличение шума дальномера с расстоянием.|0.0 > 0.2|0.05|m/m|
+
+
 **Тестирование.**
 
 Для тестирования дальномера необходимо включить модуль [distance_sensor](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/mb12xx) в состав прошивки ([mb12xx](https://dev.px4.io/master/en/middleware/modules_driver_distance_sensor.html)).
