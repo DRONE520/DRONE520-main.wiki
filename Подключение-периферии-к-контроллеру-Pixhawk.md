@@ -158,6 +158,8 @@ PX4 поддерживает несколько типов телеметрич�
 |EKF2_RNG_SFE (FLOAT)|Range finder range dependant noise scaler. Комментарий: Определяет увеличение шума дальномера с расстоянием.|0.0 > 0.2|0.05|m/m|
 
 
+параметры прописываются: PX4-Autopilot/ROMFS/px4fmu_common/init.d/airframes
+
 **Тестирование.**
 
 Для тестирования дальномера необходимо включить модуль [distance_sensor](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/mb12xx) в состав прошивки ([mb12xx](https://dev.px4.io/master/en/middleware/modules_driver_distance_sensor.html)).
