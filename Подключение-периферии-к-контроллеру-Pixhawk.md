@@ -407,7 +407,7 @@ I²C - шина с открытым стоком, что означает, чт�
 
 где номер шины указывается после параметра -b
 
-![**Шина I2C (обзор разработки)**](https://docs.px4.io/master/en/sensor_bus/i2c_development.html#i2c-bus-development-overview)
+[Шина I2C (обзор разработки)](https://docs.px4.io/master/en/sensor_bus/i2c_development.html#i2c-bus-development-overview)
 
 
 
