@@ -348,6 +348,27 @@ I2C позволяет нескольким ведущим устройства�
 
 > UAVCAN обычно предпочтительнее там, где требуется более высокая скорость передачи данных, а также на более крупных транспортных средствах, где датчики установлены дальше от контроллера полета.
 
+**[Интеграция устройств I2C](https://docs.px4.io/v1.test_r2/en/sensor_bus/i2c.html#integrating-i2c-devices)**
+
+Драйверы должны `#include <drivers/device/i2c.h>` затем предоставить реализацию абстрактного базового класса, `I2C` определенного в `I2C.hpp` для целевого оборудования (т.е. для [NuttX](https://github.com/PX4/PX4-Autopilot/blob/master/src/lib/drivers/device/nuttx/I2C.hpp)).
+
+Драйверы также должны включать заголовки для своего типа устройства (`drv_*.h`) в [/src/drivers/](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers)- например, [`drv_baro.h` ](https://github.com/PX4/PX4-Autopilot/blob/master/src/drivers/drv_baro.h).
+
+Чтобы включить драйвер в прошивку, вы должны добавить драйвер в файл `cmake` для конкретной платы, который соответствует цели, для которой вы хотите выполнить сборку:
+
+`drivers/sf1xx`
+
+> Например, вы можете посмотреть/найти этот драйвер в [файле px4_fmu-v4_default](https://github.com/PX4/PX4-Autopilot/blob/master/boards/px4/fmu-v4/default.cmake)конфигурации.
+
+**[Примеры драйверов I2C](https://docs.px4.io/v1.test_r2/en/sensor_bus/i2c.html#i2c-driver-examples)**
+
+Чтобы найти примеры драйверов I2C, найдите i2c.h в [/src/drivers/](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers).
+
+Вот несколько примеров:
+
+* [drivers/sf1xx)](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/sf1xx)- Драйвер I2C для [Lightware SF1XX LIDAR](https://docs.px4.io/v1.test_r2/en/sensor/sfxx_lidar.html).
+* [drivers/ms5611](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/barometer/ms5611)- Драйвер I2C для датчиков барометрического давления MS5611 и MS6507, подключенных через I2C (или SPI).
+
 **Принцип подключения**
 
 Шина I2C синхронная, состоит из двух линий: данных (SDA) и тактирования (SCL). Есть ведущий (master) и ведомые (slave). Инициатором обмена всегда выступает ведущий, обмен между двумя ведомыми невозможен. 
@@ -366,7 +387,7 @@ I²C использует две двунаправленные линии, по
 
 Основной режим работы — 100 кбит/с; 10 кбит/с в режиме работы с пониженной скоростью. Также немаловажно, что стандарт допускает приостановку тактирования для работы с медленными устройствами.
 
-**![Wiring](https://docs.px4.io/master/en/sensor_bus/i2c_general.html#wiring)**
+**[Wiring](https://docs.px4.io/master/en/sensor_bus/i2c_general.html#wiring)**
 
 I²C - шина с открытым стоком, что означает, что устройства заземляют линию данных. Он использует подтягивающий резистор, чтобы подтолкнуть его к лог.1 (состояние ожидания). Одна шина может подключаться к нескольким устройствам I2C. Отдельные устройства подключаются без пересечения.
 
