@@ -361,7 +361,7 @@ I2C позволяет нескольким ведущим устройства�
 
 Вот несколько примеров:
 
-* [drivers/sf1xx)](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/sf1xx)- Драйвер I2C для [Lightware SF1XX LIDAR](https://docs.px4.io/v1.test_r2/en/sensor/sfxx_lidar.html).
+* [drivers/sf1xx](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/distance_sensor/sf1xx)- Драйвер I2C для [Lightware SF1XX LIDAR](https://docs.px4.io/v1.test_r2/en/sensor/sfxx_lidar.html).
 * [drivers/ms5611](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers/barometer/ms5611)- Драйвер I2C для датчиков барометрического давления MS5611 и MS6507, подключенных через I2C (или SPI).
 
 **Принцип подключения**
