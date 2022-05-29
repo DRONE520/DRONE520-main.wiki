@@ -345,7 +345,87 @@ I2C позволяет нескольким ведущим устройства�
 
 **[Интеграция устройств I2C](https://docs.px4.io/v1.test_r2/en/sensor_bus/i2c.html#integrating-i2c-devices)**
 
-Драйверы должны `#include <drivers/device/i2c.h>` затем предоставить реализацию абстрактного базового класса, `I2C` определенного в `I2C.hpp` для целевого оборудования (т.е. для [NuttX](https://github.com/PX4/PX4-Autopilot/blob/master/src/lib/drivers/device/nuttx/I2C.hpp)).
+Драйверы должны включать `#include <drivers/device/i2c.h>`, затем предоставить реализацию абстрактного базового класса, `I2C` определенного в `I2C.hpp` для целевого оборудования (т.е. для [NuttX](https://github.com/PX4/PX4-Autopilot/blob/master/src/lib/drivers/device/nuttx/I2C.hpp)).
+
+Ниже приведены основные методы реализованные в `I2C.сpp` и необходимые для работы с шиной I2C:
+
+`int I2C::init(){`
+
+
+        int ret = PX4_ERROR;
+	unsigned bus_index;
+
+	// attach to the i2c bus
+	_dev = px4_i2cbus_initialize(get_device_bus());
+
+	if (_dev == nullptr) {
+		DEVICE_DEBUG("failed to init I2C");
+		ret = -ENOENT;
+		goto out;
+	}
+
+	// the above call fails for a non-existing bus index,
+	// so the index math here is safe.
+	bus_index = get_device_bus() - 1;
+
+	// abort if the max frequency we allow (the frequency we ask)
+	// is smaller than the bus frequency
+	if (_bus_clocks[bus_index] > _frequency) {
+		(void)px4_i2cbus_uninitialize(_dev);
+		_dev = nullptr;
+		DEVICE_LOG("FAIL: too slow for bus #%u: %u KHz, device max: %" PRIu32 " KHz)",
+			   get_device_bus(), _bus_clocks[bus_index] / 1000, _frequency / 1000);
+		ret = -EINVAL;
+		goto out;
+	}
+
+	// set frequency for this instance once to the bus speed
+	// the bus speed is the maximum supported by all devices on the bus,
+	// as we have to prioritize performance over compatibility.
+	// If a new device requires a lower clock speed, this has to be
+	// manually set via "fmu i2c <bus> <clock>" before starting any
+	// drivers.
+	// This is necessary as automatically lowering the bus speed
+	// for maximum compatibility could induce timing issues on
+	// critical sensors the adopter might be unaware of.
+
+	// set the bus frequency on the first access if it has
+	// not been set yet
+	if (_bus_clocks[bus_index] == 0) {
+		_bus_clocks[bus_index] = _frequency;
+	}
+
+	// call the probe function to check whether the device is present
+	ret = probe();
+
+	if (ret != OK) {
+		DEVICE_DEBUG("probe failed");
+		goto out;
+	}
+
+	// do base class init, which will create device node, etc
+	ret = CDev::init();
+
+	if (ret != OK) {
+		DEVICE_DEBUG("cdev init failed");
+		goto out;
+	}
+
+	// tell the world where we are
+	DEVICE_DEBUG("on I2C bus %d at 0x%02x (bus: %u KHz, max: %" PRIu32 " KHz)",
+		     get_device_bus(), get_device_address(), _bus_clocks[bus_index] / 1000, _frequency / 1000);
+
+
+`out:`
+
+	
+        if ((ret != OK) && (_dev != nullptr)) {
+		px4_i2cbus_uninitialize(_dev);
+		_dev = nullptr;
+	}
+
+	return ret;
+`}`
 
 Драйверы также должны включать заголовки для своего типа устройства (`drv_*.h`) в [/src/drivers/](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers)- например, [`drv_baro.h` ](https://github.com/PX4/PX4-Autopilot/blob/master/src/drivers/drv_baro.h).
 
