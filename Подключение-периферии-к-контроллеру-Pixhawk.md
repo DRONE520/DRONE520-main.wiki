@@ -345,7 +345,7 @@ I2C позволяет нескольким ведущим устройства�
 
 **[Интеграция устройств I2C](https://docs.px4.io/v1.test_r2/en/sensor_bus/i2c.html#integrating-i2c-devices)**
 
-Драйверы должны включать `#include <drivers/device/i2c.h>`, затем предоставить реализацию абстрактного базового класса, `I2C` определенного в `I2C.hpp` для целевого оборудования (т.е. для [NuttX](https://github.com/PX4/PX4-Autopilot/blob/master/src/lib/drivers/device/nuttx/I2C.hpp)).
+Драйверы должны включать `#include <drivers/device/i2c.h>`, затем предоставить реализацию абстрактного базового класса `I2C` определенного в `I2C.hpp` для целевого оборудования (т.е. для [NuttX](https://github.com/PX4/PX4-Autopilot/blob/master/src/lib/drivers/device/nuttx/I2C.hpp)).
 
 Ниже приведены основные методы реализованные в `I2C.сpp` и необходимые для работы с шиной I2C:
 
