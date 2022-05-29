@@ -543,6 +543,22 @@ transfer выполняет транзакцию I2C на устройстве. 
 
        int  set_address ( const  uint8_t address = MB12XX_BASE_ADDR);
 
+Собирает самые последние данные измерений датчиков с шины i2c.
+
+       int collect();
+
+       int _measure_interval{MB12XX_MEASURE_INTERVAL};	// Initialize the measure interval for a single sensor.
+       int _sensor_index{0};	// Initialize counter for cycling i2c adresses to zero.
+       int _sensor_count{0};
+
+Передача данных с шины:
+
+	int ret_val = transfer(nullptr, 0, &val[0], 2);
+
+
+
+
+
 Чтобы включить драйвер в прошивку, вы должны добавить драйвер в файл `cmake` для конкретной платы, который соответствует цели, для которой вы хотите выполнить сборку:
 
 `drivers/sf1xx`
