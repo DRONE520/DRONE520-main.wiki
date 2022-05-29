@@ -428,6 +428,13 @@ I2C позволяет нескольким ведущим устройства�
 `}`
 
 
+transfer выполняет транзакцию I2C на устройстве. По крайней мере один из send_len и recv_len должен быть ненулевым.
+@param send  - указатель на байты для отправки.
+@param send_len - количество байтов для отправки.
+@param recv - указатель на буфер для полученных байтов.
+@param recv_len - количество байтов для получения.
+@return OK, если передача прошла успешно, -errno в противном случае.
+
 `int I2C::transfer(const uint8_t *send, const unsigned send_len, uint8_t *recv, const unsigned recv_len)
 {`
 
