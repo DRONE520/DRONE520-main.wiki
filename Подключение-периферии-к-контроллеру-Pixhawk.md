@@ -349,9 +349,8 @@ I2C позволяет нескольким ведущим устройства�
 
 Ниже приведены основные методы реализованные в `I2C.сpp` и необходимые для работы с шиной I2C:
 
-`int I2C::init(){`
-
-
+     int I2C::init()
+     {
         int ret = PX4_ERROR;
 	unsigned bus_index;
 
@@ -414,9 +413,7 @@ I2C позволяет нескольким ведущим устройства�
 	// tell the world where we are
 	DEVICE_DEBUG("on I2C bus %d at 0x%02x (bus: %u KHz, max: %" PRIu32 " KHz)",
 		     get_device_bus(), get_device_address(), _bus_clocks[bus_index] / 1000, _frequency / 1000);
-
-
-`out:`
+    out:
 
 	
         if ((ret != OK) && (_dev != nullptr)) {
@@ -425,7 +422,7 @@ I2C позволяет нескольким ведущим устройства�
 	}
 
 	return ret;
-`}`
+   }
 
 
 transfer выполняет транзакцию I2C на устройстве. По крайней мере один из send_len и recv_len должен быть ненулевым.
