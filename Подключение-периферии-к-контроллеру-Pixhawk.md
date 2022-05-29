@@ -507,8 +507,26 @@ transfer выполняет транзакцию I2C на устройстве. 
 `}`
 
 
-
 Драйверы также должны включать заголовки для своего типа устройства (`drv_*.h`) в [/src/drivers/](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers)- например, [`drv_baro.h` ](https://github.com/PX4/PX4-Autopilot/blob/master/src/drivers/drv_baro.h).
+
+Далее представлены основные этапы написания драйвера, на примере драйвера [mb12xx](https://github.com/PX4/PX4-Autopilot/blob/master/src/drivers/distance_sensor/mb12xx/mb12xx.cpp).
+
+Конфигурационные константы:
+
+       #define MB12XX_BASE_ADDR                        0x70   // 7-bit address is 0x70 = 112. 8-bit address is 0xE0 = 224.
+       #define MB12XX_MIN_ADDR                         0x5A   // 7-bit address is 0x5A = 90.  8-bit address is 0xB4 = 180.
+       #define MB12XX_BUS_SPEED                        100000 // 100kHz bus speed.
+
+Регистрация адресов:
+
+       #define MB12XX_TAKE_RANGE_REG                   0x51 // Measure range Register.
+       #define MB12XX_SET_ADDRESS_1                    0xAA // Change address 1 Register.
+       #define MB12XX_SET_ADDRESS_2                    0xA5 // Change address 2 Register.
+
+Ограничения по устройствам:
+
+       #define MB12XX_MEASURE_INTERVAL                 100_ms // 60ms minimum for one sonar.
+       #define MB12XX_INTERVAL_BETWEEN_SUCCESIVE_FIRES 100_ms // 30ms minimum between each sonar measurement (watch out for interference!)
 
 Чтобы включить драйвер в прошивку, вы должны добавить драйвер в файл `cmake` для конкретной платы, который соответствует цели, для которой вы хотите выполнить сборку:
 
