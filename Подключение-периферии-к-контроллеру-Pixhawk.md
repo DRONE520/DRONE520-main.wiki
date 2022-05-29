@@ -353,7 +353,7 @@ I2C позволяет нескольким ведущим устройства�
 
 `drivers/sf1xx`
 
-> Например, вы можете посмотреть/найти этот драйвер в [файле px4_fmu-v4_default](https://github.com/PX4/PX4-Autopilot/blob/master/boards/px4/fmu-v4/default.cmake)конфигурации.
+> Например, вы можете посмотреть/найти этот драйвер в [файле px4_fmu-v4_default](https://github.com/PX4/PX4-Autopilot/blob/master/boards/px4/fmu-v4/default.cmake) конфигурации.
 
 **[Примеры драйверов I2C](https://docs.px4.io/v1.test_r2/en/sensor_bus/i2c.html#i2c-driver-examples)**
 
