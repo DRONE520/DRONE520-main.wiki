@@ -528,6 +528,21 @@ transfer выполняет транзакцию I2C на устройстве. 
        #define MB12XX_MEASURE_INTERVAL                 100_ms // 60ms minimum for one sonar.
        #define MB12XX_INTERVAL_BETWEEN_SUCCESIVE_FIRES 100_ms // 30ms minimum between each sonar measurement (watch out for interference!)
 
+
+Класс MB12XX является публичным наследником класса device::I2C.
+
+Вывод основной информации о драйвере:
+
+       void print_status() override;
+
+Устанавливает новый адрес устройства.
+
+@param address - новый адрес датчика, который необходимо установить: 200-224 только четные адреса.
+
+@return возвращает PX4_OK в случае успеха, PX4_ERROR в противном случае.
+
+       int  set_address ( const  uint8_t address = MB12XX_BASE_ADDR);
+
 Чтобы включить драйвер в прошивку, вы должны добавить драйвер в файл `cmake` для конкретной платы, который соответствует цели, для которой вы хотите выполнить сборку:
 
 `drivers/sf1xx`
