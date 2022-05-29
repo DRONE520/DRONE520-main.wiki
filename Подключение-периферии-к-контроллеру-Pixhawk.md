@@ -174,20 +174,15 @@ PX4 поддерживает несколько типов телеметрич�
 
 ![инструменты](https://docs.px4.io/master/assets/img/parameters_tools_menu.c4a7442b.png)
 
-* Обновить
-Обновить значения параметров, повторно запросив их все у ТС.
+* Refresh - jбновить значения параметров, повторно запросив их все у ТС.
 
-* Сбросить все к значениям по умолчанию
-Сбросить все параметры к исходным значениям по умолчанию.
+* Reset all to defaults - cбросить все параметры к исходным значениям по умолчанию.
 
-* Загрузить из файла / Сохранить в файл
-Загрузить параметры из существующего файла или сохранить текущие настройки параметров в файл.
+* Load from/Save to file ... - загрузить параметры из существующего файла или сохранить текущие настройки параметров в файл.
 
-* Clear RC to Param
-This clears all associations between RC transmitter controls and parameters. For more information see: [Настройка радио > Каналы настройки параметров.](https://docs.px4.io/master/en/config/radio.html#param-tuning-channels)
+* Clear RC to Param - This clears all associations between RC transmitter controls and parameters. For more information see: [Настройка радио > Каналы настройки параметров.](https://docs.px4.io/master/en/config/radio.html#param-tuning-channels)
 
-* Reboot Vehicle
-Перезагрузить ТС (требуется после изменения некоторых параметров).
+* Reboot Vehicle - перезагрузить ТС (требуется после изменения некоторых параметров).
 
 **Тестирование.**
 
