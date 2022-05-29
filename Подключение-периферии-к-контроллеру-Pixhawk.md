@@ -427,6 +427,75 @@ I2C позволяет нескольким ведущим устройства�
 	return ret;
 `}`
 
+
+`int I2C::transfer(const uint8_t *send, const unsigned send_len, uint8_t *recv, const unsigned recv_len)
+{`
+
+	int ret = PX4_ERROR;
+	unsigned retry_count = 0;
+
+	if (_dev == nullptr) {
+		PX4_ERR("I2C device not opened");
+		return PX4_ERROR;
+	}
+
+	do {
+		DEVICE_DEBUG("transfer out %p/%u  in %p/%u", send, send_len, recv, recv_len);
+
+		i2c_msg_s msgv[2] {};
+		unsigned msgs = 0;
+
+		if (send_len > 0) {
+			msgv[msgs].frequency = _bus_clocks[get_device_bus() - 1];
+			msgv[msgs].addr = get_device_address();
+			msgv[msgs].flags = 0;
+			msgv[msgs].buffer = const_cast<uint8_t *>(send);
+			msgv[msgs].length = send_len;
+			msgs++;
+		}
+
+		if (recv_len > 0) {
+			msgv[msgs].frequency = _bus_clocks[get_device_bus() - 1];
+			msgv[msgs].addr = get_device_address();
+			msgv[msgs].flags = I2C_M_READ;
+			msgv[msgs].buffer = recv;
+			msgv[msgs].length = recv_len;
+			msgs++;
+		}
+
+		if (msgs == 0) {
+			return -EINVAL;
+		}
+
+		int ret_transfer = I2C_TRANSFER(_dev, &msgv[0], msgs);
+
+		if (ret_transfer != 0) {
+			DEVICE_DEBUG("I2C transfer failed, result %d", ret_transfer);
+			ret = PX4_ERROR;
+
+		} else {
+			// success
+			ret = PX4_OK;
+			break;
+		}
+
+		/* if we have already retried once, or we are going to give up, then reset the bus */
+		if ((retry_count >= 1) || (retry_count >= _retries)) {
+`#if defined(CONFIG_I2C_RESET)`
+
+			I2C_RESET(_dev);
+
+`#endif // CONFIG_I2C_RESET`
+
+		}
+
+	} while (retry_count++ < _retries);
+
+	return ret;
+`}`
+
+
+
 Драйверы также должны включать заголовки для своего типа устройства (`drv_*.h`) в [/src/drivers/](https://github.com/PX4/PX4-Autopilot/tree/master/src/drivers)- например, [`drv_baro.h` ](https://github.com/PX4/PX4-Autopilot/blob/master/src/drivers/drv_baro.h).
 
 Чтобы включить драйвер в прошивку, вы должны добавить драйвер в файл `cmake` для конкретной платы, который соответствует цели, для которой вы хотите выполнить сборку:
